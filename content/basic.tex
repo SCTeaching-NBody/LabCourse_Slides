@@ -3,9 +3,9 @@
 \begin{frame}
   \frametitle{Learning Goals}
     \begin{itemize}
-        \item Implementation of a non-trivial project in a small group as well as an individual extension of it.
+        \item Implementation of a non-trivial project in a small group, as well as an individual extension of it.
         \item Get a feeling for intra- and inter-node parallelization strategies and frameworks.
-        \item Usage of established frameworks in the High-Performance Computing (HPC) community like \link{https://www.openmp.org/}{OpenMP} and \link{https://www.mpi-forum.org/}{MPI}.
+        \item Usage of established frameworks in the High-Performance Computing (HPC) community, like \link{https://www.openmp.org/}{OpenMP} and \link{https://www.mpi-forum.org/}{MPI}.
         \item Practical application of tree data structures.
         \item Working with \texttt{C++} as one of the most widely used programming languages in HPC.
         \item Practical experiences with Git (using our \link{https://gitlab-sim.informatik.uni-stuttgart.de}{GitLab instance}; for more information about Git see \link{https://githowto.com/}{Git HowTo}) and Continuous Integration (CI) testing.
@@ -47,7 +47,7 @@
         \dateDeadlinePhaseTwoFirstMeeting, \dateDeadlinePhaseTwoSecondMeeting)
 		\item Necessary content: 
 		\begin{itemize}
-			\item Summary: a short summary of what you did in the last two weeks and whether to achieved your previous goals.
+			\item Summary: a short summary of what you did in the last two weeks and whether you achieved your previous goals.
 			\item Problems: the biggest problems you encountered. 
 			\item Next Steps: the next steps you will work on in the next weeks. 
 		\end{itemize}
@@ -68,7 +68,7 @@
       \item Independent formation of groups of up to 2 (e.g., using the \link{\urlIliasForumGroups}{ILIAS forum}).
       \item The first submission in \link{\urlIliasSubmissionPhaseZero}{ILIAS} should consist of a simple text file containing all group members and a group name used for the competition and your repository in our GitLab.
       \item Deadline: \textbf{\dateDeadlinePhaseZero}
-      \item If you did not find a group until \dateDeadlinePhaseZero, contact us via email and we will assign you to a group.
+      \item If you did not find a group until \dateDeadlinePhaseZero, contact us via email, and we will assign you to a group.
       \item If you did not create an ILIAS submission and did not contact us via email, you do not count as a participant in this lab course!
   \end{itemize}
 \end{frame}
@@ -215,8 +215,8 @@
 \begin{frame}
     \frametitle{Phase 1: Simulation Data}
     \begin{itemize}
-        \item The data sets containing the planets and moons as well as the asteroids for scenario 1 can be found in \link{\urlIliasData}{ILIAS}:
-        \item For scenario 2 additional asteroid data can be queried using NASA Jet Propulsion Laboratory's (JPL) \link{https://ssd.jpl.nasa.gov/tools/sbdb_query.html}{Small-Body Database}.
+        \item The data sets containing the planets and moons, as well as the asteroids, for scenario 1 can be found in \link{\urlIliasData}{ILIAS}:
+        \item For scenario 2, additional asteroid data can be queried using NASA Jet Propulsion Laboratory's (JPL) \link{https://ssd.jpl.nasa.gov/tools/sbdb_query.html}{Small-Body Database}.
         \item Be aware that some bodies may appear multiple times (e.g., Pluto and its moons) and you have to take care that these bodies are only used once in the actual simulation!
 
         \item \textbf{Note:} all data is given using the Keplerian orbital elements that must first be converted to Cartesian state vectors.
@@ -235,7 +235,7 @@
       \item Submission via \link{\urlIliasSubmissionPhaseOne}{ILIAS}.
       \item Scenario 1: animation of the 3D simulation with a reasonable temporal resolution.
       \item Scenario 2: your custom data set file; the name should contain the number of used bodies.
-      \item Scenario 1 \& 2: image of the last time step created via ParaView including an energy plot (kinetic, potential, and total energies) and \texttt{scenario1/2\_save.csv} files with the end states (name, mass, positions, velocities) of the simulations.
+      \item Scenario 1 \& 2: image of the last time step created via ParaView, including an energy plot (kinetic, potential, and total energies) and \texttt{scenario1/2\_save.csv} files with the end states (name, mass, positions, velocities) of the simulations.
       \item The ParaView specific \texttt{.pvd} and \texttt{.vtp} files must \textbf{not} be submitted!
       \item Diagrams with explanations regarding the runtimes (see next slide).
       \item One file, \texttt{submission.sh}, containing the following information (\mintinline{bash}{${}} replaced):
@@ -297,10 +297,10 @@ git checkout ${COMMIT_HASH}
     \vspace*{-0.2cm}
     \visible<2->{
     \begin{tikzpicture}[overlay]
-        \node at (2.9, -.55) {\includegraphics[width=2.85cm]{figures/phase_2_intro/HPX_STELLAR_blue.png}\tiny[1]};
+        % \node at (2.9, -.55) {\includegraphics[width=2.85cm]{figures/phase_2_intro/HPX_STELLAR_blue.png}\tiny[1]};
 
-        \begin{scope}[scale=.8, shift={(0, -1.5)}]
-            \node (gpu) at (2, -1.5) {\includegraphics[width=3.5cm]{figures/phase_2_intro/nvidia-geforce-rtx-3090-ti.png}\tiny[2]};
+        \begin{scope}[scale=.8, shift={(0, 0)}]
+            \node (gpu) at (2, -1.5) {\includegraphics[width=3.5cm]{figures/phase_2_intro/nvidia-geforce-rtx-3090-ti.png}\tiny[1]};
 
             \node (cuda) at (0.5, -3.75) {\includegraphics[width=1.2cm]{figures/phase_2_intro/Nvidia_CUDA_Logo.jpg}};
             \node (sycl) at (3.5, -3.75) {\includegraphics[width=1.5cm]{figures/phase_2_intro/sycl_logo.png}};
@@ -310,8 +310,8 @@ git checkout ${COMMIT_HASH}
             \draw[dashed, -latex] (gpu) -- (sycl);
             \draw[dashed, -latex] (gpu) -- (opencl);
         \end{scope}
-        \node at (11.75, 0) {\includegraphics[width=6cm]{figures/phase_2_intro/nice_model.png}\,\tiny[3]};
-        \node at (11.5, -3.25) {\includegraphics[width=5cm]{figures/phase_2_intro/1280px-Saturn_from_Cassini_Orbiter_(2004-10-06).jpeg}\,\tiny[4]};
+        \node at (11.75, 0) {\includegraphics[width=6cm]{figures/phase_2_intro/nice_model.png}\,\tiny[2]};
+        \node at (11.5, -3.25) {\includegraphics[width=5cm]{figures/phase_2_intro/1280px-Saturn_from_Cassini_Orbiter_(2004-10-06).jpeg}\,\tiny[3]};
     \end{tikzpicture}
     }
 
@@ -330,10 +330,10 @@ git checkout ${COMMIT_HASH}
 	\visible<2->{
     	\begin{flushleft}
         \tiny Image Sources: \\
-    	\tiny [1]: \url{https://hpx-docs.stellar-group.org/latest/html/index.html} \\
-    	\tiny [2]: \url{https://store.nvidia.com/de-de/geforce/store/?page=1&limit=9&locale=de-de} \\
-    	\tiny [3]: \url{https://en.wikipedia.org/wiki/Nice_model} \\
-    	\tiny [4]: \url{https://en.wikipedia.org/wiki/Saturn}
+    	% \tiny [1]: \url{https://hpx-docs.stellar-group.org/latest/html/index.html} \\
+    	\tiny [1]: \url{https://store.nvidia.com/de-de/geforce/store/?page=1&limit=9&locale=de-de} \\
+    	\tiny [2]: \url{https://en.wikipedia.org/wiki/Nice_model} \\
+    	\tiny [3]: \url{https://en.wikipedia.org/wiki/Saturn}
     	\end{flushleft}
 	}
 \end{frame}
@@ -345,7 +345,7 @@ git checkout ${COMMIT_HASH}
 	Extend your code of phase 1 by an individual project, possible examples are:
 	\begin{itemize}
 	    \item code acceleration using GPUs (e.g., via CUDA, OpenCL, Kokkos, or SYCL)
-	    \item replacing MPI with another framework for distributed computing like HPX
+	    \item replacing MPI with another framework for distributed computing
 	    \item add more physics (e.g., collision detection for simulating the Kessler syndrome)
 	    \item implementing more efficient algorithms (e.g., Fast Multipole Methods)
 	    \item lifting the simplification that every node saves all bodies \\
@@ -354,7 +354,7 @@ git checkout ${COMMIT_HASH}
 	    \item $\dots$
 	\end{itemize}
 	\begin{center}
-	    \textbf{Restrictions:} It must have something to do with our overall parallelism topic and it must be different from your group members' projects!
+	    \textbf{Restrictions:} It must have something to do with our overall parallelism topic, and it must be different from your group members' projects!
 	\end{center}
 	\btVFill
 	\itFollows{Each project must be approved by us, i.e., simply send us an email with 2-3 sentences describing your idea before you start working on it.}
@@ -380,7 +380,7 @@ git checkout ${COMMIT_HASH}
   \begin{itemize}
     \item $15$-$\SI{20}{\minute}$ presentation + $\SI{5}{\minute}$ Q\&A per student.
     \item The slides must be uploaded in \link{\urlIliasSubmissionFinal}{ILIAS}.
-    \item Phase 2 will be the crucial part for your grade where this presentation is a major part of! The results from phase 1 play only a minor role in grading!
+    \item Phase 2 will be the crucial part for your grade, where this presentation is a major part of! The results from phase 1 play only a minor role in grading!
     \vspace*{1em}
     \item The slides should contain all your results of phase 2.
     \item They should also contain the problems you encountered during phase 2.
@@ -394,9 +394,9 @@ git checkout ${COMMIT_HASH}
   \frametitle{General Submission Guidelines}
   \begin{itemize}
     \item For each phase \textbf{exactly} one \texttt{*.zip} or \texttt{*.tar.gz} archive must be uploaded to \link{\urlIliasCourse}{ILIAS} with the content corresponding to the respective phase.
-    \item PhasePhasenumber followed by the family name (of all group members), e.g., \texttt{Phase1\_Name1\_Name2\_Name3.tar.gz}.
+    \item PhasePhasenumber followed by the family name (of all group members), e.g., \texttt{Phase1\_Name1\_Name2.tar.gz}.
     \item Each file in the archive must contain the name (of \textbf{all} group members).
-    \item The submission must be compilable and executable on a normal Linux command line on one of our machines, i.e., no IDE specific build scripts are allowed!
+    \item The submission must be compilable and executable on a normal Linux command line on one of our machines, i.e., no IDE-specific build scripts are allowed!
   \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -405,10 +405,10 @@ git checkout ${COMMIT_HASH}
 \begin{frame}
   \frametitle{GitLab}
   \begin{itemize}
-    \item After applying for our hardware and receiving an account, this account can also be used to login to our \link{https://gitlab-sim.informatik.uni-stuttgart.de}{GitLab server}.
+    \item After applying for our hardware and receiving an account, this account can also be used to log in to our \link{https://gitlab-sim.informatik.uni-stuttgart.de}{GitLab server}.
     \item For phase 1, you get one private repository per submission group, for phase 2, one fork of the phase 1 repository per student.
     \item Each repository \textbf{must} have one \texttt{README} file containing all necessary information on how to compile and execute your code.
-    \item An \link{https://github.com/SCTeaching-NBody/LabCourse_Template}{example \texttt{C++ \& CMake} repository} with small MPI + OpenMP code snippets can also be found in our GitLab.
+    \item An \link{https://github.com/SCTeaching-NBody/LabCourse_Template}{example \texttt{C++ \& CMake} repository} with small MPI + OpenMP code snippets can also be found on our GitHub.
   \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -422,7 +422,7 @@ git checkout ${COMMIT_HASH}
     \begin{itemize}
         \item \link{https://docs.gitlab.com/runner/install/}{Install instructions} for a GitLab runner.
         \item GitLab runner as docker service as shown in the \link{https://github.com/Simulation-Software-Engineering/Lecture-Material/blob/main/05_testing_and_ci/gitlab_ci_demo.md}{SSE lecture}.
-        \item The runner should support the docker executor and should be able to run Linux images.
+        \item The runner should support the Docker executor and should be able to run Linux images.
     \end{itemize}
     \item Add a GitLab pipeline status badge to the project that is based on your pipeline and the main branch.
 \end{itemize}
@@ -438,7 +438,7 @@ If you cannot add such a runner on your machine, please email one of us with the
   \begin{itemize}
       \item You are allowed to use any third-party library that does \textbf{not} solve a significant part of your project (like converting the orbital elements to state vectors, performing the actual simulation, writing the ParaView output, etc.).
       \item If you are not sure if you are allowed to use a library, feel free to contact us via email or ILIAS.
-      \item Utility libraries, however, are allowed and we recommend the usage of the following:
+      \item Utility libraries, however, are allowed, and we recommend the usage of the following:
       \begin{itemize}
           \item any command line parser library (e.g., \link{https://github.com/jarro2783/cxxopts}{\texttt{cxxopts}})
           \item the \texttt{C++} formatting library \link{https://github.com/fmtlib/fmt}{\texttt{\{fmt\}}}
@@ -453,17 +453,19 @@ If you cannot add such a runner on your machine, please email one of us with the
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]
   \frametitle{General Recommendations and Remarks}
+  \vspace{-0.8em}
   \begin{itemize}
     \item Your simulation should include some sort of progress indication (e.g., a terminal output each \SI{10}{\percent} of the simulation).
-    \item Use a \texttt{C++} IDE (e.g., Visual Studio (Code) or CLion) and their tools like profiler, debugger, auto-formatting, linter, etc.
+    \item Use a \texttt{C++} IDE (e.g., Visual Studio (Code) or CLion) and its tools like profiler, debugger, auto-formatting, linter, etc.
     \item Use an automated build system, preferable \link{https://cmake.org/}{CMake}.
     \item Document your code (for you \textbf{and} for us!), e.g., via \link{https://doxygen.nl/}{Doxygen}.
-    \item The installation and usage of your program as well as its verification should be as easy as possible.
+    \item The installation and usage of your program, as well as its verification, should be as easy as possible.
     \item Test your program on our target Linux system \texttt{simcl1}.
-    \item One of the main goals of this lab course is to encourage working independently, however, if questions arise, feel free to ask them in the \link{\urlIliasForumGeneral}{ILIAS forum}.
+    \item One of the main goals of this lab course is to encourage working independently; however, if questions arise, feel free to ask them in the \link{\urlIliasForumGeneral}{ILIAS forum}.
     \item The easiest way to determine the total runtime of your code is to use the Linux \mintinline{bash}{time} utility: \mintinline{bash}{time ./simulate --file data.csv --dt 1h --t_end 1y --vs 2d --theta 1.05}
     \item Start to work on phase 1 and phase 2 soon enough!
     \item Secret tip: MIT's \link{https://missing.csail.mit.edu/}{\enquote{The Missing Semester of Your CS Education}}
+    \item When submitting something to phase 1, you start the examination, thus you cannot withdraw anymore
   \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -476,7 +478,7 @@ If you cannot add such a runner on your machine, please email one of us with the
 		\item For a successful Phase 1, we suggest the following rough schedule:
 		\begin{description}
 			%\setlength\itemsep{.4em}
-			\item[1st week] project-setup, IO, and conversion from keplerian orbital elements to cartesian state vectors
+			\item[1st week] project-setup, IO, and conversion from Keplerian orbital elements to Cartesian state vectors
 			\item[2nd week] implement the naive approach to get familiar with the n-body problem (not needed for the final submission)
 			\item
 			\item[meeting]
@@ -510,7 +512,7 @@ If you cannot add such a runner on your machine, please email one of us with the
     \end{itemize}
     \pause
     \vfill
-    \itFollows{Nevertheless, it is good enough for a stable simulation of the whole of our solar system including the sun, planets, dwarf planets, moons, and major asteroids!}
+    \itFollows{Nevertheless, it is good enough for a stable simulation of the whole of our solar system, including the sun, planets, dwarf planets, moons, and major asteroids!}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

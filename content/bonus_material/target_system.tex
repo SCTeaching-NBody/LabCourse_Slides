@@ -28,7 +28,8 @@
 \begin{frame}[fragile]{Target System: \texttt{simcl1} - Connecting to the Cluster - 1}
     First login to our server:
     \begin{enumerate}
-        \item \mintinline{sh}{ssh ${USERNAME}@ipvslogin.informatik.uni-stuttgart.de}
+        \item \mintinline{sh}{ssh ${USERNAME}@ipvslogin.informatik.uni-stuttgart.de} (from within the computer science network, e.g., a pool computer or via
+the Informatik VPN).
         \item You will be prompted to input your password.
         \item Change your initial password: See \mintinline{sh}{passwd} and follow the displayed instructions. This \textbf{must} be done during your first login.
         \item Disconnect from the server by either typing \mintinline{sh}{exit} or using \texttt{Strg + d}.
@@ -37,13 +38,14 @@
     \vfill
     Connecting to the \texttt{simcl1} cluster's login node using an ssh key:
     \begin{enumerate}
-        \item \link{https://docs.oracle.com/en/cloud/cloud-at-customer/occ-get-started/generate-ssh-key-pair.html}{Generate a new ssh key pair} (if none already exists).
+        \item Generate a new ssh key pair: \mintinline{sh}{ssh-keygen -t ed25519} (if none already exists).
         \item Copy your public ssh key to our login server via:
         {
-            \setfontsize{9pt}
-            \mintinline{sh}{ssh-copy-id -i ~/.ssh/id_rsa ${USERNAME}@ipvslogin.informatik.uni-stuttgart.de}
+            \setfontsize{8pt}
+            \mintinline{sh}{ssh-copy-id -i ~/.ssh/id_ed25519.pub ${USERNAME}@ipvslogin.informatik.uni-stuttgart.de}
         }
         \textbf{Note:} you will be prompted to enter your passwords.
+        \item Afterward, the login works from anywhere.
     \end{enumerate}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -58,14 +60,14 @@ host ipvslogin
     ForwardAgent yes
     hostname ipvslogin.informatik.uni-stuttgart.de
     user ${USERNAME}
-    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_ed25519
 
 host simcl1
     ForwardAgent yes
     ProxyJump ipvslogin
     hostname
     user ${USERNAME}
-    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_ed25519
         \end{minted}
         \item Now you can login to \texttt{simcl1} by simply using: \mintinline{sh}{ssh simcl1}
     \end{enumerate}
