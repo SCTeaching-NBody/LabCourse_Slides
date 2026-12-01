@@ -1,29 +1,28 @@
 % !TeX program = pdflatex
 
 %\documentclass[handout,aspectratio=169,table,x11names,dvipsnames]{beamer}
-\documentclass[aspectratio=169,table,x11names,dvipsnames]{beamer}
+\documentclass[10pt,aspectratio=169,table,x11names,dvipsnames]{beamer}
 \usepackage{zref-abspage}
 
 \setbeamertemplate{navigation symbols}{}
 
 \input{config.tex}
 \input{constants.tex}
-\usetheme[
-	totalframenumber,
-	sectionslide,
-	titleimage=figures/title_image.png,
-]{uniS}
+\usepackage{style/beamerthemeipvs}
+\input{style/compat.tex}
+
+% title slide picture and department logo (template options)
+\setTitlepic{true}
+\pgfdeclareimage[width=9.5cm]{titlepicture}{figures/title_image.png}
 
 % information for the title page
 \title{Lab Course:\\ Solar System \\Simulation}
 \cclicense{by-nc-sa}
 
-\institute[logo=.logos/ipvslogo_rund_blau_dunkel.pdf, url=https://www.ipvs.uni-stuttgart.de/]{Institute for Parallel and Distributed Systems}{IPVS}
-
-\department[logo=.logos/logo_scientific_comp.pdf, url=https://www.ipvs.uni-stuttgart.de/departments/sc/]{Scientific Computing}{SC}
+\institute[IPVS, SC]{Institute for Parallel and Distributed Systems}
 
 %\author[Van Craen, Breyer, Prof. Pflüger]{Alexander Van Craen,\\Marcel Breyer,\\Prof. Dr. Dirk Pflüger}
-\author[Thüring, Bantel, Van Craen, Prof. Pflüger]{Tim Thüring,\\ Linus Bantel,\\Alexander Van Craen,\\Prof. Dr. Dirk Pflüger}
+\author[Thüring, Bantel, Van Craen, Prof. Pflüger]{Tim Thüring,\\ Linus Bantel,\\Dr. Alexander Van Craen,\\Prof. Dr. Dirk Pflüger}
 \date{\semester}
 
 \begin{document}
@@ -36,7 +35,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[c]{Who are we?}
     \setfontsize{9}
-    \begin{columns}[c]
+    \begin{columns}[T]
         \begin{column}{0.25\textwidth}
     		\centering
 			\begin{tikzpicture}
@@ -50,7 +49,7 @@
 			\begin{tikzpicture}
 				\node[circle, minimum size=2cm, path picture={\node at (path picture bounding box.center){\includegraphics[height=2cm]{figures/speaker/AlexanderVanCraen}};}] {};
 			\end{tikzpicture} \\
-			\textbf{Alexander Van Craen} \\[.4em]
+			\makebox[\linewidth][c]{\textbf{Dr. Alexander Van Craen}} \\[.4em]
 			\href{mailto:Alexander.Van-Craen@ipvs.uni-stuttgart.de}{Alexander.Van-Craen@ipvs.uni-stuttgart.de}
 		\end{column}
   %   	\begin{column}{0.3\textwidth}

@@ -143,7 +143,7 @@
 \begin{frame}[fragile]
   \frametitle{Theory: Barnes-Hut - Example: Quadtree}
   \begin{tikzpicture}
-    \begin{scope}[scale=0.9]
+    \begin{scope}[scale=0.85]
         % Quadtree grid
         \draw[step=4] (0, 0) grid (8, 8);
         
@@ -197,7 +197,7 @@
             \draw[dotted,<-] (p) -- (p\x);
     \end{scope}
     
-    \begin{scope}[overlay, scale=0.9]
+    \begin{scope}[overlay, scale=0.85]
         \node[align=left,text width=5cm] (nt) at (12.5, 7.5) {Use pseudo-bodies to calculate the forces if:};
         \node[align=center, below=-.1cm of nt] {$\dfrac{\text{edge length}}{\norm{\vec{d}}_2} < \theta$};
     \end{scope}
